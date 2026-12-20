@@ -46,6 +46,7 @@ export default function Skills() {
   const [activeCategory, setActiveCategory] = useState('All')
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
+  const nearView = useInView(ref, { once: true, margin: '450px' })
 
   const filteredSkills =
     activeCategory === 'All'
@@ -67,9 +68,13 @@ export default function Skills() {
         </div>
 
         {/* Interactive 3D Tech Sphere */}
-        <Suspense fallback={null}>
-          <Skills3DOrbit />
-        </Suspense>
+        {nearView ? (
+          <Suspense fallback={<div className="skills-3d-stage" />}>
+            <Skills3DOrbit />
+          </Suspense>
+        ) : (
+          <div className="skills-3d-stage" />
+        )}
 
         {/* Category Filter Tabs */}
         <div className="skills-filter-tabs">

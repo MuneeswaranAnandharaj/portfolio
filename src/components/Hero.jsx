@@ -44,6 +44,12 @@ export default function Hero() {
   const [isDeleting, setIsDeleting] = useState(false)
   const [activeTab, setActiveTab] = useState('python')
   const [copiedCode, setCopiedCode] = useState(false)
+  const [mount3DOrbital, setMount3DOrbital] = useState(false)
+
+  useEffect(() => {
+    const timer = setTimeout(() => setMount3DOrbital(true), 750)
+    return () => clearTimeout(timer)
+  }, [])
 
   const roles = personalInfo.roles
   const currentRole = roles[roleIndex]
@@ -85,9 +91,9 @@ export default function Hero() {
         {/* Left Column: Introductions & CTAs */}
         <motion.div
           className="hero-main-content"
-          initial={{ opacity: 0, y: 35 }}
+          initial={{ opacity: 1, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         >
           {/* Availability Badge with Avatar */}
           <div className="hero-badge-pill">
@@ -189,9 +195,9 @@ export default function Hero() {
         {/* Right Column: Profile Showcase & Terminal */}
         <motion.div
           className="hero-code-showcase"
-          initial={{ opacity: 0, scale: 0.95, y: 30 }}
+          initial={{ opacity: 1, scale: 0.96, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         >
           {/* Orbital Hologram Avatar Showcase */}
           <div className="orbital-hologram-showcase">
@@ -199,9 +205,11 @@ export default function Hero() {
               <div className="hologram-ambient-aura" />
 
               {/* Real-Time WebGL 3D Gyroscope */}
-              <Suspense fallback={null}>
-                <Hero3DOrbital />
-              </Suspense>
+              {mount3DOrbital && (
+                <Suspense fallback={null}>
+                  <Hero3DOrbital />
+                </Suspense>
+              )}
 
               {/* Rotating Cyber Orbital Rings (Depth Backdrop) */}
               <div className="orbital-ring orbital-ring-outer" />

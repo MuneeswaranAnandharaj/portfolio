@@ -24,18 +24,16 @@ function App() {
     let removeTimer
 
     if (loader) {
-      requestAnimationFrame(() => {
-        loader.classList.add('boot-exit')
-      })
+      loader.classList.add('boot-exit')
       removeTimer = setTimeout(() => {
         loader.remove()
         document.getElementById('boot-loader-styles')?.remove()
-      }, 540)
+      }, 360)
     }
 
     const sceneTimer = setTimeout(() => {
       setMount3DScene(true)
-    }, 220)
+    }, 750)
 
     return () => {
       if (removeTimer) clearTimeout(removeTimer)
@@ -55,9 +53,9 @@ function App() {
       <Navbar />
       <motion.main
         id="main-content"
-        initial={{ opacity: 0, scale: 0.82, rotateX: 8, z: -180 }}
+        initial={{ opacity: 0.35, scale: 0.88, rotateX: 5, z: -120 }}
         animate={{ opacity: 1, scale: 1, rotateX: 0, z: 0 }}
-        transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
         onAnimationComplete={() => setIntroComplete(true)}
         style={
           introComplete
