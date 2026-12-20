@@ -34,7 +34,7 @@ export const personalInfo = {
   ],
   stats: [
     { label: 'Founder', value: "Happy'S", note: 'Software & Digital Solutions' },
-    { label: 'Production Projects', value: '4', note: 'Live Web Apps, Full-Stack & AI' },
+    { label: 'Production Projects', value: '5', note: 'Live Web Apps, Full-Stack & AI' },
     { label: 'Published Research', value: '1', note: 'IJIRT Journal (May 2025)' },
     { label: 'Certifications', value: '3', note: 'AWS, Python & AI Full-Stack' },
   ],
@@ -256,6 +256,29 @@ export const projectsData = [
     github: 'https://github.com/MuneeswaranAnandharaj/katha-and-light-wedding-studio',
     liveUrl: 'https://katha-and-light-wedding-studio.vercel.app',
     accentColor: '#10b981',
+  },
+  {
+    id: 'skin-clinic',
+    title: 'AuraDerm — Skin & Laser Clinic Platform',
+    category: 'Web Applications',
+    badge: 'Live Clinic Web App',
+    badgeType: 'solo',
+    publication: null,
+    tagline: 'Dermatologist-led skin & US-FDA approved laser clinic web platform built with React, Vite & Tailwind CSS',
+    description:
+      'A calm-luxury clinical web platform built for AuraDerm Skin & Laser Clinic. Connects patients with board-certified MD dermatologists across personalized acne, pigmentation, anti-aging, and laser treatments, complete with treatment filtering, specialist profiles, FAQ guidance, and an interactive appointment booking modal.',
+    features: [
+      'Treatment catalog covering Acne Control Peels, MNRF, Q-Switched Laser, HIFU & Trichology',
+      'MD Dermatologist specialist profiles & US-FDA approved clinical safety highlights',
+      'Interactive consultation & clinic appointment booking modal workflow',
+      'Editorial clinical-luxury design combining Fraunces & Plus Jakarta Sans typography in Tailwind CSS',
+    ],
+    techStack: ['React', 'Vite', 'Tailwind CSS', 'JavaScript', 'Responsive UI'],
+    team: 'Solo Developer',
+    metrics: 'Deployed Live on Vercel (auraderm-skin-clinic.vercel.app)',
+    github: 'https://github.com/MuneeswaranAnandharaj',
+    liveUrl: 'https://auraderm-skin-clinic.vercel.app',
+    accentColor: '#14b8a6',
   },
 ]
 

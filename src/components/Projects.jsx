@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react'
 import { motion, AnimatePresence, useInView } from 'framer-motion'
 import { FiAward, FiCheckCircle, FiExternalLink, FiGithub, FiLayers, FiMaximize2 } from 'react-icons/fi'
-import { FaRobot, FaCar, FaGem, FaCameraRetro } from 'react-icons/fa'
+import { FaRobot, FaCar, FaGem, FaCameraRetro, FaClinicMedical } from 'react-icons/fa'
 import { projectCategories, projectsData } from '../data/portfolioData'
 import ProjectModal from './ProjectModal'
 import Tilt3DCard from './Tilt3DCard'
@@ -11,6 +11,7 @@ const projectIconMap = {
   'car-rental': FaCar,
   'beauty-studio': FaGem,
   'wedding-studio': FaCameraRetro,
+  'skin-clinic': FaClinicMedical,
 }
 
 export default function Projects() {
