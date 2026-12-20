@@ -148,7 +148,7 @@ export default function Hero3DOrbital() {
       <div className="hero-3d-orbital-canvas" aria-hidden="true">
         <Canvas
           camera={{ position: [0, 0, 5.2], fov: 46 }}
-          dpr={[1, 1.5]}
+          dpr={[1, 1.25]}
           gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
         >
           <ambientLight intensity={0.6} />

@@ -159,6 +159,12 @@ body {
   height: 100%;
   pointer-events: none;
   z-index: 0;
+  animation: canvasFadeIn 0.85s ease-out forwards;
+}
+
+@keyframes canvasFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .tilt-3d-card {
@@ -203,44 +209,26 @@ body {
   overflow: hidden;
 }
 
-.zoom-3d-flash {
-  position: absolute;
-  width: min(75vw, 540px);
-  height: min(75vw, 540px);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.35) 0%, rgba(2, 132, 199, 0.14) 45%, transparent 72%);
-  filter: blur(28px);
-}
-
 .zoom-3d-ring {
   position: absolute;
   border-radius: 50%;
   border-style: solid;
   transform-style: preserve-3d;
+  will-change: transform, opacity;
 }
 
 .zoom-3d-ring.ring-outer {
-  width: min(74vw, 540px);
-  height: min(74vw, 540px);
+  width: min(74vw, 520px);
+  height: min(74vw, 520px);
   border-width: 1.5px;
-  border-color: rgba(56, 189, 248, 0.5) transparent rgba(125, 211, 252, 0.45) transparent;
-  box-shadow: 0 0 36px rgba(56, 189, 248, 0.2);
-}
-
-.zoom-3d-ring.ring-mid {
-  width: min(58vw, 420px);
-  height: min(58vw, 420px);
-  border-width: 1.5px;
-  border-style: dashed;
-  border-color: rgba(125, 211, 252, 0.55);
+  border-color: rgba(56, 189, 248, 0.45) transparent rgba(125, 211, 252, 0.4) transparent;
 }
 
 .zoom-3d-ring.ring-inner {
-  width: min(42vw, 300px);
-  height: min(42vw, 300px);
-  border-width: 2px;
-  border-color: rgba(56, 189, 248, 0.75) rgba(2, 132, 199, 0.25);
-  box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.25);
+  width: min(44vw, 310px);
+  height: min(44vw, 310px);
+  border-width: 1.5px;
+  border-color: rgba(56, 189, 248, 0.65) rgba(2, 132, 199, 0.25);
 }
 
 /* Pure CSS 3D Fallbacks when WebGL is unavailable */
@@ -992,6 +980,7 @@ body {
   inset: -32px;
   pointer-events: none;
   z-index: 1;
+  animation: canvasFadeIn 0.8s ease-out forwards;
 }
 
 .orbital-chips-container {

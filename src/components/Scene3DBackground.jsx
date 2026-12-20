@@ -245,7 +245,7 @@ export default function Scene3DBackground() {
       <div className="scene-3d-canvas" aria-hidden="true">
         <Canvas
           camera={{ position: [0, 0, 22], fov: 55, near: 0.1, far: 60 }}
-          dpr={[1, 1.5]}
+          dpr={[1, 1.25]}
           gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
         >
           <fog attach="fog" args={['#07090e', 10, 27]} />

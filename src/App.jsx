@@ -1,5 +1,4 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -16,26 +15,38 @@ import Zoom3DEntrance from './components/Zoom3DEntrance'
 const Scene3DBackground = lazy(() => import('./components/Scene3DBackground'))
 
 function App() {
-  const [introComplete, setIntroComplete] = useState(false)
   const [mount3DScene, setMount3DScene] = useState(false)
 
   useEffect(() => {
     const loader = document.getElementById('boot-loader')
     let removeTimer
+    let raf1
+    let raf2
 
     if (loader) {
-      loader.classList.add('boot-exit')
+      raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => {
+          loader.classList.add('boot-exit')
+        })
+      })
       removeTimer = setTimeout(() => {
         loader.remove()
         document.getElementById('boot-loader-styles')?.remove()
-      }, 360)
+      }, 540)
     }
 
+    const scheduleScene = () => setMount3DScene(true)
     const sceneTimer = setTimeout(() => {
-      setMount3DScene(true)
-    }, 750)
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(scheduleScene, { timeout: 500 })
+      } else {
+        scheduleScene()
+      }
+    }, 1250)
 
     return () => {
+      if (raf1) cancelAnimationFrame(raf1)
+      if (raf2) cancelAnimationFrame(raf2)
       if (removeTimer) clearTimeout(removeTimer)
       clearTimeout(sceneTimer)
     }
@@ -51,18 +62,7 @@ function App() {
         </Suspense>
       )}
       <Navbar />
-      <motion.main
-        id="main-content"
-        initial={{ opacity: 0.35, scale: 0.88, rotateX: 5, z: -120 }}
-        animate={{ opacity: 1, scale: 1, rotateX: 0, z: 0 }}
-        transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
-        onAnimationComplete={() => setIntroComplete(true)}
-        style={
-          introComplete
-            ? undefined
-            : { transformPerspective: 1400, transformOrigin: '50% 22%' }
-        }
-      >
+      <main id="main-content">
         <Hero />
         <About />
         <Skills />
@@ -70,7 +70,7 @@ function App() {
         <Certifications />
         <Education />
         <Contact />
-      </motion.main>
+      </main>
       <Footer />
       <ScrollToTop />
     </div>

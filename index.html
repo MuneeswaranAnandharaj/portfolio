@@ -34,10 +34,11 @@
         gap: 1.5rem;
         perspective: 900px;
         overflow: hidden;
-        transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease;
+        will-change: transform, opacity;
+        transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
       }
       #boot-loader.boot-exit {
-        transform: scale(1.55);
+        transform: scale(1.14);
         opacity: 0;
         pointer-events: none;
       }
@@ -116,8 +117,8 @@
         to { transform: rotateX(22deg) rotateY(56deg) rotateZ(360deg); }
       }
       @keyframes bootCorePulse {
-        0%, 100% { transform: scale(0.96); box-shadow: 0 0 20px rgba(56, 189, 248, 0.3); }
-        50% { transform: scale(1.06); box-shadow: 0 0 38px rgba(56, 189, 248, 0.6); }
+        0%, 100% { transform: scale(0.96); opacity: 0.9; }
+        50% { transform: scale(1.04); opacity: 1; }
       }
     </style>
   </head>

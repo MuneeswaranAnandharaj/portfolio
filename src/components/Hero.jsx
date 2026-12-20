@@ -47,7 +47,7 @@ export default function Hero() {
   const [mount3DOrbital, setMount3DOrbital] = useState(false)
 
   useEffect(() => {
-    const timer = setTimeout(() => setMount3DOrbital(true), 750)
+    const timer = setTimeout(() => setMount3DOrbital(true), 850)
     return () => clearTimeout(timer)
   }, [])
 
@@ -91,9 +91,9 @@ export default function Hero() {
         {/* Left Column: Introductions & CTAs */}
         <motion.div
           className="hero-main-content"
-          initial={{ opacity: 1, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0.55, scale: 0.94, y: 14 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
         >
           {/* Availability Badge with Avatar */}
           <div className="hero-badge-pill">
@@ -195,9 +195,9 @@ export default function Hero() {
         {/* Right Column: Profile Showcase & Terminal */}
         <motion.div
           className="hero-code-showcase"
-          initial={{ opacity: 1, scale: 0.96, y: 10 }}
+          initial={{ opacity: 0.55, scale: 0.94, y: 14 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.66, ease: [0.22, 1, 0.36, 1] }}
         >
           {/* Orbital Hologram Avatar Showcase */}
           <div className="orbital-hologram-showcase">
