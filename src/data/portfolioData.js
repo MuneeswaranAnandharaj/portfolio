@@ -34,7 +34,7 @@ export const personalInfo = {
   ],
   stats: [
     { label: 'Founder', value: "Happy'S", note: 'Software & Digital Solutions' },
-    { label: 'Production Projects', value: '5', note: 'Live Web Apps, Full-Stack & AI' },
+    { label: 'Production Projects', value: '6', note: 'Live Web Apps, Full-Stack & AI' },
     { label: 'Published Research', value: '1', note: 'IJIRT Journal (May 2025)' },
     { label: 'Certifications', value: '3', note: 'AWS, Python & AI Full-Stack' },
   ],
@@ -279,6 +279,28 @@ export const projectsData = [
     github: 'https://github.com/MuneeswaranAnandharaj',
     liveUrl: 'https://auraderm-skin-clinic.vercel.app',
     accentColor: '#14b8a6',
+  },
+  {
+    id: 'karkuvel-logistics',
+    title: 'Karkuvel — Transport & Logistics Billing Software',
+    category: 'Full-Stack Web Apps',
+    badge: 'Enterprise Billing System',
+    badgeType: 'saas',
+    publication: null,
+    tagline: 'Full-stack transport, fleet dispatch & Goods Receipt (G.C) billing portal with Django REST Framework & React',
+    description:
+      'A production-grade transport, logistics, and GST billing portal featuring a React 18 glassmorphic SPA frontend and a Django 5.1 + Django REST Framework API secured with SimpleJWT. Automates Goods Receipt (G.C) bill entry, dynamic line-item freight calculation, Loading Book server-side ReportLab PDF dispatch forms, SMS notifications, consolidated invoicing, clearance tracking, and godown stock reports.',
+    features: [
+      'Goods Receipt (G.C) & GST billing entry with consignor/consignee quick-add and auto-calculated freight',
+      'Loading Book & Driver dispatch workflows generating server-side ReportLab PDF waybills & CSV exports',
+      'Real-time KPI Dashboard monitoring daily/monthly billed value, Paid vs To-Pay split & SMS usage bar',
+      'Full CRUD masters for Lorries, Drivers, Clients, Branches, Clearance status toggles & In-Transit Stock',
+    ],
+    techStack: ['React 18', 'Vite 5', 'Tailwind CSS', 'Python', 'Django 5', 'Django REST Framework', 'SimpleJWT', 'ReportLab PDF', 'PostgreSQL', 'Axios'],
+    team: 'Solo Developer',
+    metrics: 'End-to-End Transport ERP, GST Billing & PDF Dispatch',
+    github: 'https://github.com/MuneeswaranAnandharaj',
+    accentColor: '#3b82f6',
   },
 ]
 
