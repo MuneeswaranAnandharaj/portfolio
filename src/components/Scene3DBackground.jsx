@@ -152,18 +152,17 @@ function CameraRig({ pointerRef, scrollRef }) {
   useFrame((state, delta) => {
     introElapsedRef.current = Math.min(1.25, introElapsedRef.current + Math.min(delta, 0.05))
     const t = introElapsedRef.current / 1.25
-    const easeOutExpo = t >= 1 ? 1 : 1 - Math.pow(2, -10 * t)
-    const introZOffset = (1 - easeOutExpo) * 14
+    const easeOutCubic = 1 - Math.pow(1 - t, 3)
+    const introZOffset = (1 - easeOutCubic) * 5
 
     const scrollProgress = scrollRef.current
     const targetX = pointerRef.current.x * 0.65
     const targetY = -scrollProgress * 2.4 + pointerRef.current.y * 0.45
     const targetZ = 8 - scrollProgress * 2.2 + introZOffset
 
-    const lerpSpeed = t < 1 ? 0.14 : 0.05
-    state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, targetX, lerpSpeed)
-    state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, targetY, lerpSpeed)
-    state.camera.position.z = THREE.MathUtils.lerp(state.camera.position.z, targetZ, lerpSpeed)
+    state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, targetX, 0.06)
+    state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, targetY, 0.06)
+    state.camera.position.z = THREE.MathUtils.lerp(state.camera.position.z, targetZ, 0.08)
     state.camera.lookAt(0, -scrollProgress * 1.4, -5)
   })
 
@@ -244,13 +243,13 @@ export default function Scene3DBackground() {
     <WebGLErrorBoundary fallback={<CSS3DBackdropFallback />} onFail={() => setFailed(true)}>
       <div className="scene-3d-canvas" aria-hidden="true">
         <Canvas
-          camera={{ position: [0, 0, 22], fov: 55, near: 0.1, far: 60 }}
+          camera={{ position: [0, 0, 13], fov: 55, near: 0.1, far: 50 }}
           dpr={[1, 1.25]}
-          gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
+          gl={{ alpha: true, antialias: false, powerPreference: 'high-performance' }}
         >
           <fog attach="fog" args={['#07090e', 10, 27]} />
           <ambientLight intensity={0.45} />
-          <NeuralParticleCloud count={isMobile ? 220 : 620} pointerRef={pointerRef} motionScale={motionScale} />
+          <NeuralParticleCloud count={isMobile ? 140 : 340} pointerRef={pointerRef} motionScale={motionScale} />
           <FloatingWireframes isMobile={isMobile} motionScale={motionScale} />
           <CameraRig pointerRef={pointerRef} scrollRef={scrollRef} />
         </Canvas>

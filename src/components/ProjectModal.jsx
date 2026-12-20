@@ -88,6 +88,16 @@ export default function ProjectModal({ project, onClose }) {
           </div>
 
           <div className="modal-footer">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary"
+              >
+                <FiExternalLink /> Live Demo
+              </a>
+            )}
             <a
               href={project.github}
               target="_blank"

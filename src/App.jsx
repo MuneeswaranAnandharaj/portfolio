@@ -10,7 +10,6 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Cursor from './components/Cursor'
 import ScrollToTop from './components/ScrollToTop'
-import Zoom3DEntrance from './components/Zoom3DEntrance'
 
 const Scene3DBackground = lazy(() => import('./components/Scene3DBackground'))
 
@@ -19,34 +18,38 @@ function App() {
 
   useEffect(() => {
     const loader = document.getElementById('boot-loader')
+    let holdTimer
     let removeTimer
     let raf1
-    let raf2
 
     if (loader) {
-      raf1 = requestAnimationFrame(() => {
-        raf2 = requestAnimationFrame(() => {
+      // Ensure at least ~300ms smooth boot pulse on fast cached loads before soft dissolve
+      const elapsed = typeof performance !== 'undefined' ? performance.now() : 300
+      const minWait = Math.max(0, 300 - elapsed)
+
+      holdTimer = setTimeout(() => {
+        raf1 = requestAnimationFrame(() => {
           loader.classList.add('boot-exit')
         })
-      })
-      removeTimer = setTimeout(() => {
-        loader.remove()
-        document.getElementById('boot-loader-styles')?.remove()
-      }, 540)
+        removeTimer = setTimeout(() => {
+          loader.remove()
+          document.getElementById('boot-loader-styles')?.remove()
+        }, 580)
+      }, minWait)
     }
 
     const scheduleScene = () => setMount3DScene(true)
     const sceneTimer = setTimeout(() => {
       if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(scheduleScene, { timeout: 500 })
+        window.requestIdleCallback(scheduleScene, { timeout: 600 })
       } else {
         scheduleScene()
       }
-    }, 1250)
+    }, 1150)
 
     return () => {
+      if (holdTimer) clearTimeout(holdTimer)
       if (raf1) cancelAnimationFrame(raf1)
-      if (raf2) cancelAnimationFrame(raf2)
       if (removeTimer) clearTimeout(removeTimer)
       clearTimeout(sceneTimer)
     }
@@ -55,7 +58,6 @@ function App() {
   return (
     <div className="portfolio-app">
       <Cursor />
-      <Zoom3DEntrance />
       {mount3DScene && (
         <Suspense fallback={null}>
           <Scene3DBackground />

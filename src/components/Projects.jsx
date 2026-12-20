@@ -1,16 +1,16 @@
 import { useState, useRef } from 'react'
 import { motion, AnimatePresence, useInView } from 'framer-motion'
 import { FiAward, FiCheckCircle, FiExternalLink, FiGithub, FiLayers, FiMaximize2 } from 'react-icons/fi'
-import { FaRobot, FaShareAlt, FaCar, FaTools } from 'react-icons/fa'
+import { FaRobot, FaCar, FaGem, FaCameraRetro } from 'react-icons/fa'
 import { projectCategories, projectsData } from '../data/portfolioData'
 import ProjectModal from './ProjectModal'
 import Tilt3DCard from './Tilt3DCard'
 
 const projectIconMap = {
   'petition-ai': FaRobot,
-  'saas-scheduler': FaShareAlt,
   'car-rental': FaCar,
-  'feedback-board': FaTools,
+  'beauty-studio': FaGem,
+  'wedding-studio': FaCameraRetro,
 }
 
 export default function Projects() {
@@ -34,7 +34,7 @@ export default function Projects() {
             Production Systems & <span className="gradient-text">Applied Engineering</span>
           </h2>
           <p className="section-subtitle">
-            Explore full-stack platforms, asynchronous SaaS engines, and peer-reviewed AI research.
+            Explore live GitHub web applications, full-stack platforms, and peer-reviewed AI research.
           </p>
         </div>
 
@@ -129,7 +129,7 @@ export default function Projects() {
                   </div>
 
                   {/* Action buttons */}
-                  <div className="project-footer-actions">
+                  <div className="project-footer-actions" style={{ flexWrap: 'wrap' }}>
                     <button
                       className="btn btn-secondary btn-sm"
                       onClick={() => setSelectedProject(project)}
@@ -146,6 +146,18 @@ export default function Projects() {
                     >
                       <FiGithub /> Repository
                     </a>
+
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-outline btn-sm"
+                        title="Open Live Site"
+                      >
+                        <FiExternalLink /> Live Site
+                      </a>
+                    )}
                   </div>
                 </Tilt3DCard>
               )

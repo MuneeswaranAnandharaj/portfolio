@@ -1,6 +1,6 @@
-import { lazy, Suspense, useState, useEffect } from 'react'
+import { lazy, Suspense, useEffect, useState, memo } from 'react'
 import { motion } from 'framer-motion'
-import { FiArrowDown, FiDownload, FiMail, FiCheck, FiCopy, FiTerminal, FiLayers, FiAward } from 'react-icons/fi'
+import { FiDownload, FiMail, FiCheck, FiCopy, FiTerminal, FiLayers, FiAward } from 'react-icons/fi'
 import { FaLinkedinIn, FaGithub, FaPython, FaReact, FaAws } from 'react-icons/fa'
 import { SiFastapi, SiDjango } from 'react-icons/si'
 import { personalInfo } from '../data/portfolioData'
@@ -38,29 +38,21 @@ class SoftwareEngineer:
 }`,
 }
 
-export default function Hero() {
+const RoleTypewriter = memo(function RoleTypewriter({ roles }) {
   const [roleIndex, setRoleIndex] = useState(0)
   const [charIndex, setCharIndex] = useState(0)
   const [isDeleting, setIsDeleting] = useState(false)
-  const [activeTab, setActiveTab] = useState('python')
-  const [copiedCode, setCopiedCode] = useState(false)
-  const [mount3DOrbital, setMount3DOrbital] = useState(false)
 
-  useEffect(() => {
-    const timer = setTimeout(() => setMount3DOrbital(true), 850)
-    return () => clearTimeout(timer)
-  }, [])
-
-  const roles = personalInfo.roles
   const currentRole = roles[roleIndex]
   const displayText = currentRole.slice(0, charIndex)
 
   useEffect(() => {
+    let pauseTimer
     const timer = setTimeout(() => {
       if (!isDeleting && charIndex < currentRole.length) {
         setCharIndex((c) => c + 1)
       } else if (!isDeleting && charIndex === currentRole.length) {
-        setTimeout(() => setIsDeleting(true), 2200)
+        pauseTimer = setTimeout(() => setIsDeleting(true), 2200)
       } else if (isDeleting && charIndex > 0) {
         setCharIndex((c) => c - 1)
       } else if (isDeleting && charIndex === 0) {
@@ -69,8 +61,36 @@ export default function Hero() {
       }
     }, isDeleting ? 40 : 85)
 
-    return () => clearTimeout(timer)
+    return () => {
+      clearTimeout(timer)
+      if (pauseTimer) clearTimeout(pauseTimer)
+    }
   }, [charIndex, isDeleting, currentRole, roles.length])
+
+  return (
+    <div className="hero-dynamic-role">
+      <span className="role-prefix">&gt; </span>
+      <span className="role-text">{displayText}</span>
+      <span className="role-cursor">|</span>
+    </div>
+  )
+})
+
+export default function Hero() {
+  const [activeTab, setActiveTab] = useState('python')
+  const [copiedCode, setCopiedCode] = useState(false)
+  const [mount3DOrbital, setMount3DOrbital] = useState(false)
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(() => setMount3DOrbital(true), { timeout: 400 })
+      } else {
+        setMount3DOrbital(true)
+      }
+    }, 800)
+    return () => clearTimeout(timer)
+  }, [])
 
   const copySnippet = () => {
     navigator.clipboard.writeText(codeSnippets[activeTab])
@@ -91,9 +111,9 @@ export default function Hero() {
         {/* Left Column: Introductions & CTAs */}
         <motion.div
           className="hero-main-content"
-          initial={{ opacity: 0.55, scale: 0.94, y: 14 }}
+          initial={{ opacity: 0.78, scale: 0.97, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
         >
           {/* Availability Badge with Avatar */}
           <div className="hero-badge-pill">
@@ -115,12 +135,8 @@ export default function Hero() {
             <span className="gradient-text">{personalInfo.name}</span>
           </h1>
 
-          {/* Animated Dynamic Role */}
-          <div className="hero-dynamic-role">
-            <span className="role-prefix">&gt; </span>
-            <span className="role-text">{displayText}</span>
-            <span className="role-cursor">|</span>
-          </div>
+          {/* Animated Dynamic Role (isolated to prevent parent re-renders) */}
+          <RoleTypewriter roles={personalInfo.roles} />
 
           <p className="hero-bio-summary">
             Founder of <strong>Happy'S Software</strong> &amp; Computer Science engineer specialized in building
@@ -195,9 +211,9 @@ export default function Hero() {
         {/* Right Column: Profile Showcase & Terminal */}
         <motion.div
           className="hero-code-showcase"
-          initial={{ opacity: 0.55, scale: 0.94, y: 14 }}
+          initial={{ opacity: 0.78, scale: 0.97, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.66, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
         >
           {/* Orbital Hologram Avatar Showcase */}
           <div className="orbital-hologram-showcase">
@@ -238,13 +254,9 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Floating Tech Badges */}
+            {/* Floating Tech Badges (GPU CSS float) */}
             <div className="orbital-chips-container">
-              <motion.div
-                className="orbital-chip chip-left"
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
-              >
+              <div className="orbital-chip chip-left">
                 <div className="orbital-chip-icon ice-blue">
                   <FiLayers />
                 </div>
@@ -252,13 +264,9 @@ export default function Hero() {
                   <strong>Founder @ Happy'S</strong>
                   <span>Software &amp; Digital Solutions</span>
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div
-                className="orbital-chip chip-right"
-                animate={{ y: [0, 8, 0] }}
-                transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
-              >
+              <div className="orbital-chip chip-right">
                 <div className="orbital-chip-icon electric-blue">
                   <FiAward />
                 </div>
@@ -266,7 +274,7 @@ export default function Hero() {
                   <strong>IJIRT Published</strong>
                   <span>NLP & BERT Research</span>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </div>
 
@@ -339,18 +347,12 @@ export default function Hero() {
       <div className="hero-stats-ribbon">
         <div className="container">
           <div className="stats-ribbon-grid">
-            {personalInfo.stats.map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                className="stat-ribbon-item"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 + i * 0.1 }}
-              >
+            {personalInfo.stats.map((stat) => (
+              <div key={stat.label} className="stat-ribbon-item">
                 <span className="stat-number">{stat.value}</span>
                 <span className="stat-title">{stat.label}</span>
                 <span className="stat-detail">{stat.note}</span>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
