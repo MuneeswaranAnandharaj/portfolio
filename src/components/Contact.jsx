@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from 'react'
+import { useRef, useState, useEffect, memo } from 'react'
 import { motion, useInView } from 'framer-motion'
 import {
   FiMail,
@@ -15,23 +15,9 @@ import { FaLinkedinIn, FaGithub } from 'react-icons/fa'
 import { personalInfo } from '../data/portfolioData'
 import Tilt3DCard from './Tilt3DCard'
 
-export default function Contact() {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
-
-  const [formState, setFormState] = useState({
-    name: '',
-    email: '',
-    inquiryType: 'Full-Time Opportunity',
-    subject: '',
-    message: '',
-  })
-  const [copiedEmail, setCopiedEmail] = useState(false)
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitted, setSubmitted] = useState(false)
+const LiveISTClock = memo(function LiveISTClock() {
   const [currentTime, setCurrentTime] = useState('')
 
-  // Calculate live IST time
   useEffect(() => {
     const updateTime = () => {
       const options = {
@@ -47,6 +33,28 @@ export default function Contact() {
     const timer = setInterval(updateTime, 1000)
     return () => clearInterval(timer)
   }, [])
+
+  return (
+    <span>
+      Local Time: <strong>{currentTime || 'IST'}</strong> (IST, UTC+5:30)
+    </span>
+  )
+})
+
+export default function Contact() {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '-80px' })
+
+  const [formState, setFormState] = useState({
+    name: '',
+    email: '',
+    inquiryType: 'Full-Time Opportunity',
+    subject: '',
+    message: '',
+  })
+  const [copiedEmail, setCopiedEmail] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
 
   const copyEmailToClipboard = () => {
     navigator.clipboard.writeText(personalInfo.email)
@@ -199,9 +207,7 @@ export default function Contact() {
                 </div>
                 <div className="clock-row">
                   <FiClock className="clock-icon" />
-                  <span>
-                    Local Time: <strong>{currentTime || 'IST'}</strong> (IST, UTC+5:30)
-                  </span>
+                  <LiveISTClock />
                 </div>
               </div>
             </Tilt3DCard>

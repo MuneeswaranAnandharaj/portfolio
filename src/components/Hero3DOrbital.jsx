@@ -68,33 +68,33 @@ function HolographicGyroscope({ pointerRef, motionScale = 1 }) {
       <group ref={rootRef}>
         <group ref={outerRingRef} rotation={[0.45, 0.2, 0]}>
           <mesh>
-            <torusGeometry args={[2.05, 0.02, 16, 100]} />
+            <torusGeometry args={[2.05, 0.02, 14, 72]} />
             <meshBasicMaterial color="#38bdf8" transparent opacity={0.62} />
           </mesh>
           <mesh position={[2.05, 0, 0]}>
-            <sphereGeometry args={[0.07, 16, 16]} />
+            <sphereGeometry args={[0.07, 12, 12]} />
             <meshBasicMaterial color="#7dd3fc" />
           </mesh>
           <mesh position={[-2.05, 0, 0]}>
-            <sphereGeometry args={[0.055, 16, 16]} />
+            <sphereGeometry args={[0.055, 12, 12]} />
             <meshBasicMaterial color="#38bdf8" />
           </mesh>
         </group>
 
         <group ref={midRingRef} rotation={[-0.65, 0.4, 0.3]}>
           <mesh>
-            <torusGeometry args={[1.78, 0.022, 16, 96]} />
+            <torusGeometry args={[1.78, 0.022, 14, 64]} />
             <meshBasicMaterial color="#7dd3fc" transparent opacity={0.55} />
           </mesh>
           <mesh position={[0, 1.78, 0]}>
-            <sphereGeometry args={[0.06, 16, 16]} />
+            <sphereGeometry args={[0.06, 12, 12]} />
             <meshBasicMaterial color="#ffffff" />
           </mesh>
         </group>
 
         <group ref={innerRingRef} rotation={[0.9, -0.5, 0]}>
           <mesh>
-            <torusGeometry args={[1.52, 0.015, 16, 80]} />
+            <torusGeometry args={[1.52, 0.015, 12, 56]} />
             <meshBasicMaterial color="#0284c7" transparent opacity={0.7} />
           </mesh>
         </group>
@@ -122,7 +122,9 @@ function supportsWebGL() {
 
 export default function Hero3DOrbital() {
   const [enabled, setEnabled] = useState(false)
+  const [inView, setInView] = useState(true)
   const [motionScale, setMotionScale] = useState(1)
+  const containerRef = useRef(null)
   const pointerRef = useRef({ x: 0, y: 0 })
 
   useEffect(() => {
@@ -141,15 +143,30 @@ export default function Hero3DOrbital() {
     return () => window.removeEventListener('pointermove', onPointerMove)
   }, [])
 
+  useEffect(() => {
+    if (!enabled || !containerRef.current || typeof IntersectionObserver === 'undefined') return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting)
+      },
+      { rootMargin: '120px' }
+    )
+
+    observer.observe(containerRef.current)
+    return () => observer.disconnect()
+  }, [enabled])
+
   if (!enabled) return null
 
   return (
     <OrbitalErrorBoundary>
-      <div className="hero-3d-orbital-canvas" aria-hidden="true">
+      <div ref={containerRef} className="hero-3d-orbital-canvas" aria-hidden="true">
         <Canvas
+          frameloop={inView ? 'always' : 'demand'}
           camera={{ position: [0, 0, 5.2], fov: 46 }}
           dpr={[1, 1.25]}
-          gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
+          gl={{ alpha: true, antialias: false, powerPreference: 'high-performance' }}
         >
           <ambientLight intensity={0.6} />
           <HolographicGyroscope pointerRef={pointerRef} motionScale={motionScale} />

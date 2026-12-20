@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useRef } from 'react'
+import { useState, useRef } from 'react'
 import { motion, AnimatePresence, useInView } from 'framer-motion'
 import {
   FaPython,
@@ -22,8 +22,7 @@ import {
 } from 'react-icons/si'
 import { skillCategories, skillsData } from '../data/portfolioData'
 import Tilt3DCard from './Tilt3DCard'
-
-const Skills3DOrbit = lazy(() => import('./Skills3DOrbit'))
+import Skills3DOrbit from './Skills3DOrbit'
 
 const iconMap = {
   Python: FaPython,
@@ -46,7 +45,6 @@ export default function Skills() {
   const [activeCategory, setActiveCategory] = useState('All')
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
-  const nearView = useInView(ref, { once: true, margin: '450px' })
 
   const filteredSkills =
     activeCategory === 'All'
@@ -67,14 +65,8 @@ export default function Skills() {
           </p>
         </div>
 
-        {/* Interactive 3D Tech Sphere */}
-        {nearView ? (
-          <Suspense fallback={<div className="skills-3d-stage" />}>
-            <Skills3DOrbit />
-          </Suspense>
-        ) : (
-          <div className="skills-3d-stage" />
-        )}
+        {/* Interactive 3D Tech Sphere (GPU CSS 3D) */}
+        <Skills3DOrbit />
 
         {/* Category Filter Tabs */}
         <div className="skills-filter-tabs">
@@ -97,21 +89,20 @@ export default function Skills() {
         </div>
 
         {/* Skills Grid */}
-        <motion.div layout className="skills-cards-grid">
-          <AnimatePresence>
+        <div className="skills-cards-grid">
+          <AnimatePresence mode="popLayout">
             {filteredSkills.map((skill, index) => {
               const Icon = iconMap[skill.name] || FaPython
               return (
                 <Tilt3DCard
-                  layout
                   key={skill.name}
                   className="skill-card-modern"
-                  maxTilt={9}
-                  initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                  maxTilt={8}
+                  initial={{ opacity: 0, scale: 0.94, y: 14 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                  transition={{ duration: 0.4, delay: index * 0.04 }}
-                  whileHover={{ y: -6, transition: { duration: 0.2 } }}
+                  exit={{ opacity: 0, scale: 0.94 }}
+                  transition={{ duration: 0.3, delay: Math.min(index, 5) * 0.03 }}
+                  whileHover={{ y: -5, transition: { duration: 0.18 } }}
                 >
                   <div className="skill-card-top tilt-depth-sm">
                     <div
@@ -157,7 +148,7 @@ export default function Skills() {
               )
             })}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

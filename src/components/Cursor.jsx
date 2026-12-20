@@ -1,33 +1,51 @@
-import { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { motion, useMotionValue, useSpring } from 'framer-motion'
 
 export default function Cursor() {
-  const [pos, setPos] = useState({ x: -100, y: -100 })
-  const [clicked, setClicked] = useState(false)
   const [visible, setVisible] = useState(false)
+  const [clicked, setClicked] = useState(false)
   const [isPointerFine, setIsPointerFine] = useState(false)
 
+  const rawX = useMotionValue(-100)
+  const rawY = useMotionValue(-100)
+
+  const dotX = useMotionValue(-100)
+  const dotY = useMotionValue(-100)
+  const ringX = useSpring(rawX, { stiffness: 320, damping: 28, mass: 0.2 })
+  const ringY = useSpring(rawY, { stiffness: 320, damping: 28, mass: 0.2 })
+
   useEffect(() => {
-    // Only enable on desktop with fine mouse pointer
-    if (typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches) {
-      setIsPointerFine(true)
-    } else {
+    if (typeof window === 'undefined' || !window.matchMedia('(pointer: fine)').matches) {
       return
     }
+    setIsPointerFine(true)
 
+    let isVisible = false
     const move = (e) => {
-      setPos({ x: e.clientX, y: e.clientY })
-      if (!visible) setVisible(true)
+      dotX.set(e.clientX - 4)
+      dotY.set(e.clientY - 4)
+      rawX.set(e.clientX - 20)
+      rawY.set(e.clientY - 20)
+      if (!isVisible) {
+        isVisible = true
+        setVisible(true)
+      }
     }
 
     const down = () => setClicked(true)
     const up = () => setClicked(false)
-    const leave = () => setVisible(false)
-    const enter = () => setVisible(true)
+    const leave = () => {
+      isVisible = false
+      setVisible(false)
+    }
+    const enter = () => {
+      isVisible = true
+      setVisible(true)
+    }
 
     window.addEventListener('mousemove', move, { passive: true })
-    window.addEventListener('mousedown', down)
-    window.addEventListener('mouseup', up)
+    window.addEventListener('mousedown', down, { passive: true })
+    window.addEventListener('mouseup', up, { passive: true })
     document.addEventListener('mouseleave', leave)
     document.addEventListener('mouseenter', enter)
 
@@ -38,7 +56,7 @@ export default function Cursor() {
       document.removeEventListener('mouseleave', leave)
       document.removeEventListener('mouseenter', enter)
     }
-  }, [visible])
+  }, [dotX, dotY, rawX, rawY])
 
   if (!isPointerFine || !visible) return null
 
@@ -46,22 +64,20 @@ export default function Cursor() {
     <>
       <motion.div
         className="cursor-dot"
-        animate={{
-          x: pos.x - 4,
-          y: pos.y - 4,
-          scale: clicked ? 0.6 : 1,
+        style={{
+          x: dotX,
+          y: dotY,
+          scale: clicked ? 0.65 : 1,
         }}
-        transition={{ type: 'tween', duration: 0 }}
       />
       <motion.div
         className="cursor-ring"
-        animate={{
-          x: pos.x - 20,
-          y: pos.y - 20,
-          scale: clicked ? 1.3 : 1,
-          borderColor: clicked ? 'rgba(99, 102, 241, 0.8)' : 'rgba(99, 102, 241, 0.35)',
+        style={{
+          x: ringX,
+          y: ringY,
+          scale: clicked ? 1.25 : 1,
+          borderColor: clicked ? 'rgba(56, 189, 248, 0.85)' : 'rgba(56, 189, 248, 0.35)',
         }}
-        transition={{ type: 'spring', stiffness: 220, damping: 20, mass: 0.1 }}
       />
     </>
   )

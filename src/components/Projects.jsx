@@ -59,22 +59,21 @@ export default function Projects() {
         </div>
 
         {/* Projects Grid */}
-        <motion.div layout className="projects-cards-grid">
-          <AnimatePresence>
+        <div className="projects-cards-grid">
+          <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, idx) => {
               const Icon = projectIconMap[project.id] || FaRobot
 
               return (
                 <Tilt3DCard
                   as="article"
-                  layout
                   key={project.id}
                   className="project-card-premium"
-                  maxTilt={6}
-                  initial={{ opacity: 0, y: 35 }}
+                  maxTilt={5.5}
+                  initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.38, delay: Math.min(idx, 3) * 0.06 }}
                 >
                   {/* Glowing corner gradient */}
                   <div
@@ -152,7 +151,7 @@ export default function Projects() {
               )
             })}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
 
       {/* In-depth Project Details Modal */}

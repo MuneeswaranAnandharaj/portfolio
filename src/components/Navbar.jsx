@@ -20,24 +20,61 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40)
+    let ticking = false
+    let cachedSections = []
+    let prevScrolled = false
+    let prevActive = 'hero'
 
-      const sections = navLinks.map((link) => {
+    const measureSections = () => {
+      cachedSections = navLinks.map((link) => {
         const el = document.getElementById(link.id)
         if (!el) return { id: link.id, top: 0 }
         return { id: link.id, top: el.getBoundingClientRect().top + window.scrollY - 180 }
       })
-
-      const current = sections.reduce((acc, section) => {
-        if (window.scrollY >= section.top) return section.id
-        return acc
-      }, 'hero')
-      setActive(current)
     }
 
+    const updateNav = () => {
+      ticking = false
+      const y = window.scrollY
+      const isScrolled = y > 40
+      if (isScrolled !== prevScrolled) {
+        prevScrolled = isScrolled
+        setScrolled(isScrolled)
+      }
+
+      let current = 'hero'
+      for (let i = 0; i < cachedSections.length; i++) {
+        if (y >= cachedSections[i].top) {
+          current = cachedSections[i].id
+        }
+      }
+      if (current !== prevActive) {
+        prevActive = current
+        setActive(current)
+      }
+    }
+
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true
+        requestAnimationFrame(updateNav)
+      }
+    }
+
+    const handleResize = () => {
+      measureSections()
+      updateNav()
+    }
+
+    measureSections()
+    const recalcTimer = setTimeout(measureSections, 900)
     window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
+    window.addEventListener('resize', handleResize, { passive: true })
+    return () => {
+      clearTimeout(recalcTimer)
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleResize)
+    }
   }, [])
 
   const scrollTo = (id) => {
@@ -49,9 +86,9 @@ export default function Navbar() {
     <header className={`navbar-header ${scrolled ? 'scrolled' : ''}`}>
       <motion.div
         className="navbar-container"
-        initial={{ opacity: 0, y: -24, scale: 0.92 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+        initial={{ opacity: 0.8, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
       >
         {/* Brand Logo */}
         <a
