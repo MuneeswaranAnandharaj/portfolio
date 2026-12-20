@@ -130,11 +130,23 @@ export default function Projects() {
 
                   {/* Action buttons */}
                   <div className="project-footer-actions" style={{ flexWrap: 'wrap' }}>
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-primary btn-sm"
+                        title="Open Live Site"
+                      >
+                        <FiExternalLink /> Live Demo
+                      </a>
+                    )}
+
                     <button
                       className="btn btn-secondary btn-sm"
                       onClick={() => setSelectedProject(project)}
                     >
-                      <FiMaximize2 /> View Architecture
+                      <FiMaximize2 /> Architecture
                     </button>
 
                     <a
@@ -144,20 +156,8 @@ export default function Projects() {
                       className="btn btn-outline btn-sm"
                       title="View GitHub Repository"
                     >
-                      <FiGithub /> Repository
+                      <FiGithub /> GitHub
                     </a>
-
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-outline btn-sm"
-                        title="Open Live Site"
-                      >
-                        <FiExternalLink /> Live Site
-                      </a>
-                    )}
                   </div>
                 </Tilt3DCard>
               )

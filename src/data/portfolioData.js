@@ -209,7 +209,6 @@ export const projectsData = [
     team: 'Solo Developer',
     metrics: 'Full-Stack Django + MySQL + React Fleet Platform',
     github: 'https://github.com/MuneeswaranAnandharaj/car-rental-app',
-    liveUrl: 'https://car-rental-app-eight-xi.vercel.app',
     accentColor: '#06b6d4',
   },
   {
