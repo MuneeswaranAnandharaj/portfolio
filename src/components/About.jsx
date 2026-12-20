@@ -2,15 +2,12 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import {
   FiAward,
-  FiBookOpen,
   FiMapPin,
-  FiGlobe,
   FiCode,
   FiCpu,
   FiServer,
   FiCheck,
   FiDownload,
-  FiMail,
 } from 'react-icons/fi'
 import { personalInfo } from '../data/portfolioData'
 import Tilt3DCard from './Tilt3DCard'
@@ -155,50 +152,6 @@ export default function About() {
                 Authored peer-reviewed research analyzing automated civic petition classification,
                 fraud identification, and public sentiment extraction using spaCy, BERT, and ensemble machine learning models.
               </p>
-            </div>
-          </Tilt3DCard>
-
-          {/* Card 4: Quick Facts & Specs */}
-          <Tilt3DCard
-            className="bento-card bento-facts"
-            maxTilt={6}
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <div className="bento-card-header tilt-depth-sm">
-              <span className="card-badge">Quick Specs</span>
-              <h3>At a Glance</h3>
-            </div>
-            <div className="facts-list">
-              <div className="fact-item">
-                <FiMapPin className="fact-icon" />
-                <div>
-                  <span className="fact-label">Location</span>
-                  <span className="fact-value">{personalInfo.location}</span>
-                </div>
-              </div>
-              <div className="fact-item">
-                <FiGlobe className="fact-icon" />
-                <div>
-                  <span className="fact-label">Timezone</span>
-                  <span className="fact-value">{personalInfo.timezone}</span>
-                </div>
-              </div>
-              <div className="fact-item">
-                <FiBookOpen className="fact-icon" />
-                <div>
-                  <span className="fact-label">Education</span>
-                  <span className="fact-value">B.E. Computer Science (CGPA: 7.0)</span>
-                </div>
-              </div>
-              <div className="fact-item">
-                <FiCode className="fact-icon" />
-                <div>
-                  <span className="fact-label">Languages</span>
-                  <span className="fact-value">English (Professional), Tamil (Native)</span>
-                </div>
-              </div>
             </div>
           </Tilt3DCard>
         </div>
