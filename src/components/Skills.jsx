@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { lazy, Suspense, useState, useRef } from 'react'
 import { motion, AnimatePresence, useInView } from 'framer-motion'
 import {
   FaPython,
@@ -21,6 +21,9 @@ import {
   SiOpenai,
 } from 'react-icons/si'
 import { skillCategories, skillsData } from '../data/portfolioData'
+import Tilt3DCard from './Tilt3DCard'
+
+const Skills3DOrbit = lazy(() => import('./Skills3DOrbit'))
 
 const iconMap = {
   Python: FaPython,
@@ -63,6 +66,11 @@ export default function Skills() {
           </p>
         </div>
 
+        {/* Interactive 3D Tech Sphere */}
+        <Suspense fallback={null}>
+          <Skills3DOrbit />
+        </Suspense>
+
         {/* Category Filter Tabs */}
         <div className="skills-filter-tabs">
           {skillCategories.map((cat) => (
@@ -89,19 +97,20 @@ export default function Skills() {
             {filteredSkills.map((skill, index) => {
               const Icon = iconMap[skill.name] || FaPython
               return (
-                <motion.div
+                <Tilt3DCard
                   layout
                   key={skill.name}
                   className="skill-card-modern"
+                  maxTilt={9}
                   initial={{ opacity: 0, scale: 0.9, y: 20 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.9, y: 20 }}
                   transition={{ duration: 0.4, delay: index * 0.04 }}
                   whileHover={{ y: -6, transition: { duration: 0.2 } }}
                 >
-                  <div className="skill-card-top">
+                  <div className="skill-card-top tilt-depth-sm">
                     <div
-                      className="skill-icon-cube"
+                      className="skill-icon-cube tilt-depth-md"
                       style={{
                         background: `linear-gradient(135deg, ${skill.color}22, ${skill.color}08)`,
                         borderColor: `${skill.color}40`,
@@ -139,7 +148,7 @@ export default function Skills() {
                       />
                     </div>
                   </div>
-                </motion.div>
+                </Tilt3DCard>
               )
             })}
           </AnimatePresence>

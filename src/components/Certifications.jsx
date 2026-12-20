@@ -3,6 +3,7 @@ import { motion, useInView } from 'framer-motion'
 import { FaAws, FaPython, FaRobot } from 'react-icons/fa'
 import { FiCalendar, FiCheck, FiAward, FiShield } from 'react-icons/fi'
 import { certificationsData } from '../data/portfolioData'
+import Tilt3DCard from './Tilt3DCard'
 
 const certIconMap = {
   aws: FaAws,
@@ -34,9 +35,10 @@ export default function Certifications() {
             const Icon = certIconMap[cert.iconType] || FaAward
 
             return (
-              <motion.div
+              <Tilt3DCard
                 key={cert.title}
                 className="cert-card-modern"
+                maxTilt={8}
                 initial={{ opacity: 0, y: 30 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: idx * 0.12 }}
@@ -50,9 +52,9 @@ export default function Certifications() {
                   }}
                 />
 
-                <div className="cert-card-header">
+                <div className="cert-card-header tilt-depth-sm">
                   <div
-                    className="cert-icon-frame"
+                    className="cert-icon-frame tilt-depth-md"
                     style={{
                       background: `linear-gradient(135deg, ${cert.color}22, ${cert.color}0a)`,
                       borderColor: `${cert.color}44`,
@@ -85,7 +87,7 @@ export default function Certifications() {
                     <span>Skills Verified & Assessed</span>
                   </div>
                 </div>
-              </motion.div>
+              </Tilt3DCard>
             )
           })}
         </div>

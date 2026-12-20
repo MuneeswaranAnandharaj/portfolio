@@ -4,6 +4,7 @@ import { FiAward, FiCheckCircle, FiExternalLink, FiGithub, FiLayers, FiMaximize2
 import { FaRobot, FaShareAlt, FaCar, FaTools } from 'react-icons/fa'
 import { projectCategories, projectsData } from '../data/portfolioData'
 import ProjectModal from './ProjectModal'
+import Tilt3DCard from './Tilt3DCard'
 
 const projectIconMap = {
   'petition-ai': FaRobot,
@@ -64,10 +65,12 @@ export default function Projects() {
               const Icon = projectIconMap[project.id] || FaRobot
 
               return (
-                <motion.article
+                <Tilt3DCard
+                  as="article"
                   layout
                   key={project.id}
                   className="project-card-premium"
+                  maxTilt={6}
                   initial={{ opacity: 0, y: 35 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
@@ -82,8 +85,8 @@ export default function Projects() {
                   />
 
                   {/* Header Row */}
-                  <div className="project-top-row">
-                    <div className="project-icon-box" style={{ borderColor: `${project.accentColor}44` }}>
+                  <div className="project-top-row tilt-depth-sm">
+                    <div className="project-icon-box tilt-depth-md" style={{ borderColor: `${project.accentColor}44` }}>
                       <Icon style={{ color: project.accentColor }} />
                     </div>
 
@@ -145,7 +148,7 @@ export default function Projects() {
                       <FiGithub /> Repository
                     </a>
                   </div>
-                </motion.article>
+                </Tilt3DCard>
               )
             })}
           </AnimatePresence>

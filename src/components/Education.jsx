@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { FiBookOpen, FiCalendar, FiAward, FiCheckCircle } from 'react-icons/fi'
 import { educationData } from '../data/portfolioData'
+import Tilt3DCard from './Tilt3DCard'
 
 export default function Education() {
   const ref = useRef(null)
@@ -32,9 +33,10 @@ export default function Education() {
               <motion.div
                 key={edu.degree}
                 className={`timeline-entry-row ${isEven ? 'left-entry' : 'right-entry'}`}
-                initial={{ opacity: 0, x: isEven ? -40 : 40 }}
-                animate={inView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.6, delay: idx * 0.15 }}
+                initial={{ opacity: 0, x: isEven ? -30 : 30, rotateY: isEven ? 8 : -8 }}
+                animate={inView ? { opacity: 1, x: 0, rotateY: 0 } : {}}
+                transition={{ duration: 0.65, delay: idx * 0.15 }}
+                style={{ transformPerspective: 1000 }}
               >
                 {/* Timeline Center Node */}
                 <div className="timeline-node-center">
@@ -45,7 +47,7 @@ export default function Education() {
                 </div>
 
                 {/* Timeline Card */}
-                <div className="timeline-entry-card">
+                <Tilt3DCard className="timeline-entry-card" maxTilt={5}>
                   <div className="timeline-card-header">
                     <div className="period-pill">
                       <FiCalendar />
@@ -65,7 +67,7 @@ export default function Education() {
                       </div>
                     ))}
                   </div>
-                </div>
+                </Tilt3DCard>
               </motion.div>
             )
           })}

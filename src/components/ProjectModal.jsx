@@ -1,19 +1,21 @@
+import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FiX, FiCheckCircle, FiExternalLink, FiGithub, FiLayers, FiAward, FiCpu } from 'react-icons/fi'
 
 export default function ProjectModal({ project, onClose }) {
-  if (!project) return null
+  if (!project || typeof document === 'undefined') return null
 
-  return (
+  return createPortal(
     <AnimatePresence>
       <div className="modal-backdrop" onClick={onClose}>
         <motion.div
           className="modal-container"
           onClick={(e) => e.stopPropagation()}
-          initial={{ opacity: 0, scale: 0.92, y: 30 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.92, y: 30 }}
-          transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+          initial={{ opacity: 0, scale: 0.9, rotateX: 14, y: 36 }}
+          animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
+          exit={{ opacity: 0, scale: 0.92, rotateX: -10, y: 24 }}
+          transition={{ type: 'spring', damping: 24, stiffness: 280 }}
+          style={{ transformPerspective: 1200 }}
         >
           <div className="modal-header">
             <div className="modal-title-group">
@@ -100,6 +102,7 @@ export default function ProjectModal({ project, onClose }) {
           </div>
         </motion.div>
       </div>
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   )
 }

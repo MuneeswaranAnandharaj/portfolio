@@ -13,6 +13,7 @@ import {
 } from 'react-icons/fi'
 import { FaLinkedinIn, FaGithub } from 'react-icons/fa'
 import { personalInfo } from '../data/portfolioData'
+import Tilt3DCard from './Tilt3DCard'
 
 export default function Contact() {
   const ref = useRef(null)
@@ -102,7 +103,7 @@ export default function Contact() {
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6 }}
           >
-            <div className="contact-card-modern">
+            <Tilt3DCard className="contact-card-modern" maxTilt={3.5}>
               <div className="contact-card-head">
                 <span className="live-status-dot" />
                 <h3>Direct Communication</h3>
@@ -203,7 +204,7 @@ export default function Contact() {
                   </span>
                 </div>
               </div>
-            </div>
+            </Tilt3DCard>
           </motion.div>
 
           {/* Right Column: Interactive Contact Form */}
@@ -213,7 +214,8 @@ export default function Contact() {
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.15 }}
           >
-            <form className="contact-form-glass" onSubmit={handleSubmit}>
+            <Tilt3DCard className="contact-form-tilt-wrap" maxTilt={2.5} glare={false}>
+              <form className="contact-form-glass" onSubmit={handleSubmit}>
               <div className="form-head">
                 <div className="form-head-icon">
                   <FiMessageSquare />
@@ -337,7 +339,8 @@ export default function Contact() {
                   </>
                 )}
               </button>
-            </form>
+              </form>
+            </Tilt3DCard>
           </motion.div>
         </div>
       </div>

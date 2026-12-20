@@ -47,7 +47,12 @@ export default function Navbar() {
 
   return (
     <header className={`navbar-header ${scrolled ? 'scrolled' : ''}`}>
-      <div className="navbar-container">
+      <motion.div
+        className="navbar-container"
+        initial={{ opacity: 0, y: -24, scale: 0.92 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+      >
         {/* Brand Logo */}
         <a
           href="#hero"
@@ -119,7 +124,7 @@ export default function Navbar() {
         >
           {menuOpen ? <FiX /> : <FiMenu />}
         </button>
-      </div>
+      </motion.div>
 
       {/* Mobile Drawer Menu */}
       <AnimatePresence>

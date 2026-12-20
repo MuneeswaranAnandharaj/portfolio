@@ -13,6 +13,7 @@ import {
   FiMail,
 } from 'react-icons/fi'
 import { personalInfo } from '../data/portfolioData'
+import Tilt3DCard from './Tilt3DCard'
 
 export default function About() {
   const ref = useRef(null)
@@ -53,20 +54,21 @@ export default function About() {
         {/* Bento Grid */}
         <div className="about-bento-grid">
           {/* Card 1: Visual Portrait Card */}
-          <motion.div
+          <Tilt3DCard
             className="bento-card bento-portrait"
+            maxTilt={6}
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
           >
-            <div className="bento-portrait-frame">
+            <div className="bento-portrait-frame tilt-depth-sm">
               <img
                 src={personalInfo.avatarUrl}
                 alt={personalInfo.name}
                 className="bento-portrait-img"
               />
               <div className="bento-portrait-overlay" />
-              <div className="bento-portrait-info">
+              <div className="bento-portrait-info tilt-depth-md">
                 <span className="portrait-role-badge">Founder of Happy'S Software</span>
                 <h3>{personalInfo.name}</h3>
                 <p className="portrait-location">
@@ -75,7 +77,7 @@ export default function About() {
               </div>
             </div>
 
-            <div className="bento-portrait-actions">
+            <div className="bento-portrait-actions tilt-depth-sm">
               <a
                 href={personalInfo.resumeUrl}
                 download={personalInfo.resumeFilename}
@@ -84,16 +86,17 @@ export default function About() {
                 <FiDownload /> Download Resume (CV)
               </a>
             </div>
-          </motion.div>
+          </Tilt3DCard>
 
           {/* Card 2: Main Story */}
-          <motion.div
+          <Tilt3DCard
             className="bento-card bento-story"
+            maxTilt={4.5}
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <div className="bento-card-header">
+            <div className="bento-card-header tilt-depth-sm">
               <span className="card-badge">Biography</span>
               <h3>Building with Intent & Rigor</h3>
             </div>
@@ -128,21 +131,22 @@ export default function About() {
                 <span>Production experience connecting React frontend with secure REST APIs</span>
               </div>
             </div>
-          </motion.div>
+          </Tilt3DCard>
 
           {/* Card 3: Research Spotlight Card */}
-          <motion.div
+          <Tilt3DCard
             className="bento-card bento-research"
+            maxTilt={6}
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <div className="research-badge-row">
+            <div className="research-badge-row tilt-depth-sm">
               <span className="card-badge gold">Peer-Reviewed Paper</span>
               <span className="paper-year">May 2025</span>
             </div>
             <div className="research-content">
-              <FiAward className="research-trophy" />
+              <FiAward className="research-trophy tilt-depth-md" />
               <h4>AI-Based Petition Monitoring System</h4>
               <p className="research-journal">
                 Published in <em>International Journal of Innovative Research in Technology (IJIRT)</em>, Volume 11.
@@ -152,16 +156,17 @@ export default function About() {
                 fraud identification, and public sentiment extraction using spaCy, BERT, and ensemble machine learning models.
               </p>
             </div>
-          </motion.div>
+          </Tilt3DCard>
 
           {/* Card 4: Quick Facts & Specs */}
-          <motion.div
+          <Tilt3DCard
             className="bento-card bento-facts"
+            maxTilt={6}
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            <div className="bento-card-header">
+            <div className="bento-card-header tilt-depth-sm">
               <span className="card-badge">Quick Specs</span>
               <h3>At a Glance</h3>
             </div>
@@ -195,25 +200,26 @@ export default function About() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </Tilt3DCard>
         </div>
 
         {/* Engineering Pillars Row */}
         <div className="about-pillars-grid">
           {valuePillars.map((pillar, idx) => (
-            <motion.div
+            <Tilt3DCard
               key={pillar.title}
               className="pillar-card"
+              maxTilt={7}
               initial={{ opacity: 0, y: 25 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.35 + idx * 0.1 }}
             >
-              <div className="pillar-icon-box">
+              <div className="pillar-icon-box tilt-depth-md">
                 <pillar.icon />
               </div>
-              <h4>{pillar.title}</h4>
+              <h4 className="tilt-depth-sm">{pillar.title}</h4>
               <p>{pillar.desc}</p>
-            </motion.div>
+            </Tilt3DCard>
           ))}
         </div>
       </div>

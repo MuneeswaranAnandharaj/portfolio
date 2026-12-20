@@ -1,9 +1,12 @@
-import { useState, useEffect } from 'react'
+import { lazy, Suspense, useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { FiArrowDown, FiDownload, FiMail, FiCheck, FiCopy, FiTerminal, FiLayers, FiAward } from 'react-icons/fi'
 import { FaLinkedinIn, FaGithub, FaPython, FaReact, FaAws } from 'react-icons/fa'
 import { SiFastapi, SiDjango } from 'react-icons/si'
 import { personalInfo } from '../data/portfolioData'
+import Tilt3DCard from './Tilt3DCard'
+
+const Hero3DOrbital = lazy(() => import('./Hero3DOrbital'))
 
 const codeSnippets = {
   python: `# developer.py
@@ -195,7 +198,12 @@ export default function Hero() {
             <div className="orbital-stage">
               <div className="hologram-ambient-aura" />
 
-              {/* Rotating Cyber Orbital Rings */}
+              {/* Real-Time WebGL 3D Gyroscope */}
+              <Suspense fallback={null}>
+                <Hero3DOrbital />
+              </Suspense>
+
+              {/* Rotating Cyber Orbital Rings (Depth Backdrop) */}
               <div className="orbital-ring orbital-ring-outer" />
               <div className="orbital-ring orbital-ring-inner" />
               <div className="orbital-ring orbital-ring-pulse" />
@@ -255,7 +263,7 @@ export default function Hero() {
           </div>
 
           {/* Interactive Code Terminal */}
-          <div className="terminal-window">
+          <Tilt3DCard className="terminal-window" maxTilt={4.5}>
             <div className="terminal-header">
               <div className="terminal-controls">
                 <span className="control-dot red" />
@@ -315,7 +323,7 @@ export default function Hero() {
                 <FaAws /> AWS
               </div>
             </div>
-          </div>
+          </Tilt3DCard>
         </motion.div>
       </div>
 

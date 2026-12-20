@@ -151,15 +151,157 @@ body {
   transition: border-color 0.2s, transform 0.15s;
 }
 
-/* Particles Canvas */
-.particles-canvas {
+/* Global 3D Scene & Tactile Tilt Utilities */
+.scene-3d-canvas {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.7;
+}
+
+.tilt-3d-card {
+  position: relative;
+  will-change: transform;
+}
+
+.tilt-3d-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  mix-blend-mode: screen;
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tilt-depth-sm {
+    transform: translateZ(16px);
+  }
+
+  .tilt-depth-md {
+    transform: translateZ(28px);
+  }
+}
+
+.contact-form-tilt-wrap {
+  width: 100%;
+  border-radius: var(--radius-lg);
+}
+
+/* 3D Zoom-In Entrance Overlay (runs on initial load & every reload) */
+.zoom-3d-entrance {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+  overflow: hidden;
+}
+
+.zoom-3d-flash {
+  position: absolute;
+  width: min(75vw, 540px);
+  height: min(75vw, 540px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.35) 0%, rgba(2, 132, 199, 0.14) 45%, transparent 72%);
+  filter: blur(28px);
+}
+
+.zoom-3d-ring {
+  position: absolute;
+  border-radius: 50%;
+  border-style: solid;
+  transform-style: preserve-3d;
+}
+
+.zoom-3d-ring.ring-outer {
+  width: min(74vw, 540px);
+  height: min(74vw, 540px);
+  border-width: 1.5px;
+  border-color: rgba(56, 189, 248, 0.5) transparent rgba(125, 211, 252, 0.45) transparent;
+  box-shadow: 0 0 36px rgba(56, 189, 248, 0.2);
+}
+
+.zoom-3d-ring.ring-mid {
+  width: min(58vw, 420px);
+  height: min(58vw, 420px);
+  border-width: 1.5px;
+  border-style: dashed;
+  border-color: rgba(125, 211, 252, 0.55);
+}
+
+.zoom-3d-ring.ring-inner {
+  width: min(42vw, 300px);
+  height: min(42vw, 300px);
+  border-width: 2px;
+  border-color: rgba(56, 189, 248, 0.75) rgba(2, 132, 199, 0.25);
+  box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.25);
+}
+
+/* Pure CSS 3D Fallbacks when WebGL is unavailable */
+.scene-3d-fallback {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  perspective: 900px;
+  overflow: hidden;
+}
+
+.scene-3d-floor-grid {
+  position: absolute;
+  left: -35%;
+  right: -35%;
+  bottom: -20%;
+  height: 75vh;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: rotateX(70deg) translateZ(-60px);
+  mask-image: radial-gradient(ellipse at center, black 15%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 15%, transparent 72%);
+  animation: floorGridDrift 22s linear infinite;
+}
+
+@keyframes floorGridDrift {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 56px; }
+}
+
+.scene-3d-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.24;
+  animation: orbFloat3D 14s ease-in-out infinite;
+}
+
+.scene-3d-orb.orb-1 {
+  width: 360px;
+  height: 360px;
+  top: 12%;
+  left: 8%;
+  background: radial-gradient(circle, #38bdf8, transparent 70%);
+}
+
+.scene-3d-orb.orb-2 {
+  width: 420px;
+  height: 420px;
+  bottom: 10%;
+  right: 6%;
+  background: radial-gradient(circle, #0284c7, transparent 70%);
+  animation-delay: -6s;
+}
+
+@keyframes orbFloat3D {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(24px, -28px, 40px) scale(1.08); }
 }
 
 /* ==========================================================================
@@ -832,6 +974,7 @@ body {
   width: 100%;
   height: 380px;
   margin-bottom: 0.5rem;
+  perspective: 1100px;
 }
 
 .orbital-stage {
@@ -841,6 +984,14 @@ body {
   align-items: center;
   width: 100%;
   height: 100%;
+  transform-style: preserve-3d;
+}
+
+.hero-3d-orbital-canvas {
+  position: absolute;
+  inset: -32px;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .orbital-chips-container {
@@ -867,8 +1018,8 @@ body {
 .orbital-ring-outer {
   width: 330px;
   height: 330px;
-  border: 1px dashed rgba(56, 189, 248, 0.35);
-  animation: orbitClockwise 28s linear infinite;
+  border: 1.5px dashed rgba(56, 189, 248, 0.42);
+  animation: orbitClockwise3D 22s linear infinite;
   z-index: 1;
 }
 
@@ -901,10 +1052,10 @@ body {
   width: 280px;
   height: 280px;
   border: 1.5px solid transparent;
-  border-top-color: rgba(56, 189, 248, 0.7);
-  border-right-color: rgba(2, 132, 199, 0.4);
-  border-bottom-color: rgba(56, 189, 248, 0.15);
-  animation: orbitCounterClockwise 18s linear infinite;
+  border-top-color: rgba(56, 189, 248, 0.75);
+  border-right-color: rgba(2, 132, 199, 0.45);
+  border-bottom-color: rgba(56, 189, 248, 0.2);
+  animation: orbitCounterClockwise3D 16s linear infinite;
   z-index: 1;
 }
 
@@ -918,14 +1069,14 @@ body {
   z-index: 1;
 }
 
-@keyframes orbitClockwise {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+@keyframes orbitClockwise3D {
+  from { transform: rotateX(56deg) rotateY(-18deg) rotateZ(0deg); }
+  to { transform: rotateX(56deg) rotateY(-18deg) rotateZ(360deg); }
 }
 
-@keyframes orbitCounterClockwise {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
+@keyframes orbitCounterClockwise3D {
+  from { transform: rotateX(-52deg) rotateY(22deg) rotateZ(360deg); }
+  to { transform: rotateX(-52deg) rotateY(22deg) rotateZ(0deg); }
 }
 
 @keyframes pulseAura {
@@ -1024,13 +1175,13 @@ body {
 }
 
 .orbital-chip.chip-left {
-  left: -24px;
-  bottom: 40px;
+  left: -52px;
+  bottom: 136px;
 }
 
 .orbital-chip.chip-right {
-  right: -24px;
-  top: 35px;
+  right: -36px;
+  top: 24px;
 }
 
 .orbital-chip-icon {
@@ -1631,6 +1782,145 @@ body {
   position: relative;
   z-index: 1;
   overflow-x: clip;
+}
+
+.skills-3d-stage {
+  position: relative;
+  width: 100%;
+  height: 330px;
+  margin-bottom: 2.5rem;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at center, rgba(56, 189, 248, 0.08) 0%, rgba(14, 19, 29, 0.45) 70%);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  cursor: grab;
+}
+
+.skills-3d-stage:active {
+  cursor: grabbing;
+}
+
+.skills-3d-hint {
+  position: absolute;
+  top: 0.9rem;
+  left: 1.1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: rgba(7, 9, 14, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.skills-3d-hint-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+.skills-3d-node-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: rgba(11, 15, 23, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  backdrop-filter: blur(8px);
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+}
+
+.skills-3d-node-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* CSS 3D Orbit Fallback for Skills Sphere */
+.skills-3d-css-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 950px;
+  cursor: default;
+}
+
+.css-3d-orbit-core {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.css-3d-gyro-ring {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.14);
+}
+
+.css-3d-gyro-ring.ring-a {
+  animation: orbitClockwise3D 16s linear infinite;
+}
+
+.css-3d-gyro-ring.ring-b {
+  inset: 30px;
+  border-color: rgba(125, 211, 252, 0.45);
+  animation: orbitCounterClockwise3D 12s linear infinite;
+}
+
+.css-3d-gyro-ring.ring-c {
+  inset: 52px;
+  border-style: dashed;
+  border-color: rgba(2, 132, 199, 0.55);
+  animation: css3DPlaneSpin 20s linear infinite;
+}
+
+@keyframes css3DPlaneSpin {
+  from { transform: rotateX(72deg) rotateY(32deg) rotateZ(0deg); }
+  to { transform: rotateX(72deg) rotateY(32deg) rotateZ(360deg); }
+}
+
+.css-3d-nodes-ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: css3DCarousel 22s linear infinite;
+}
+
+@keyframes css3DCarousel {
+  from { transform: rotateX(-12deg) rotateY(0deg); }
+  to { transform: rotateX(-12deg) rotateY(360deg); }
+}
+
+.css-3d-orbit-pill {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform:
+    translate(-50%, -50%)
+    rotateY(calc(var(--orbit-index) * 45deg))
+    translateZ(135px);
+  backface-visibility: visible;
 }
 
 .skills-filter-tabs,
@@ -3105,10 +3395,12 @@ body {
 
   .orbital-chip.chip-left {
     left: 10px;
+    bottom: 130px;
   }
 
   .orbital-chip.chip-right {
     right: 10px;
+    top: 24px;
   }
 
   .about-bento-grid {
@@ -3301,6 +3593,22 @@ body {
 
   .orbital-stage {
     height: 265px;
+  }
+
+  .hero-3d-orbital-canvas {
+    inset: -10px;
+  }
+
+  .skills-3d-stage {
+    height: 245px;
+    margin-bottom: 1.75rem;
+    cursor: default;
+    touch-action: pan-y;
+  }
+
+  .skills-3d-node-pill {
+    font-size: 0.64rem;
+    padding: 0.22rem 0.5rem;
   }
 
   .hologram-ambient-aura {
