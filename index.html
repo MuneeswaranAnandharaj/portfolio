@@ -35,10 +35,10 @@
         perspective: 900px;
         overflow: hidden;
         will-change: transform, opacity;
-        transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1);
       }
       #boot-loader.boot-exit {
-        transform: scale(1.14);
+        transform: scale(1.07);
         opacity: 0;
         pointer-events: none;
       }
@@ -94,11 +94,12 @@
       }
       .boot-label {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        letter-spacing: 0.24em;
+        font-size: clamp(0.72rem, 2.5vw, 0.85rem);
+        letter-spacing: 0.14em;
         color: #7dd3fc;
-        opacity: 0.85;
-        text-transform: uppercase;
+        opacity: 0.9;
+        text-align: center;
+        padding: 0 1.25rem;
       }
       @keyframes bootStagePop {
         from { opacity: 0; transform: scale(0.5) rotateX(28deg); }
@@ -130,7 +131,7 @@
         <div class="boot-ring boot-ring-3"></div>
         <div class="boot-core">MA</div>
       </div>
-      <div class="boot-label">Entering 3D Space</div>
+      <div class="boot-label">Muneeswaran Anandharaj's Space</div>
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
