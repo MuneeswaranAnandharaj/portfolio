@@ -15,8 +15,121 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style id="boot-loader-styles">
+      html, body {
+        background-color: #07090e;
+        margin: 0;
+        padding: 0;
+      }
+      #boot-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: radial-gradient(circle at center, rgba(14, 24, 42, 0.96) 0%, #07090e 72%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+        perspective: 900px;
+        overflow: hidden;
+        transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.44s ease;
+      }
+      #boot-loader.boot-exit {
+        transform: scale(1.7);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .boot-3d-stage {
+        position: relative;
+        width: 140px;
+        height: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform-style: preserve-3d;
+        animation: bootStagePop 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      .boot-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2px solid transparent;
+      }
+      .boot-ring-1 {
+        border-top-color: #38bdf8;
+        border-right-color: rgba(56, 189, 248, 0.35);
+        animation: bootSpin1 1.4s linear infinite;
+      }
+      .boot-ring-2 {
+        inset: 14px;
+        border-bottom-color: #7dd3fc;
+        border-left-color: rgba(125, 211, 252, 0.4);
+        animation: bootSpin2 1.15s linear infinite;
+      }
+      .boot-ring-3 {
+        inset: 28px;
+        border-top-color: #0284c7;
+        border-bottom-color: rgba(2, 132, 199, 0.45);
+        animation: bootSpin3 1.7s linear infinite;
+      }
+      .boot-core {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(2, 132, 199, 0.28));
+        border: 1px solid rgba(125, 211, 252, 0.55);
+        box-shadow: 0 0 28px rgba(56, 189, 248, 0.35);
+        color: #ffffff;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-weight: 800;
+        font-size: 1.05rem;
+        letter-spacing: -0.04em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: bootCorePulse 1.5s ease-in-out infinite;
+      }
+      .boot-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.24em;
+        color: #7dd3fc;
+        opacity: 0.85;
+        text-transform: uppercase;
+      }
+      @keyframes bootStagePop {
+        from { opacity: 0; transform: scale(0.5) rotateX(28deg); }
+        to { opacity: 1; transform: scale(1) rotateX(0deg); }
+      }
+      @keyframes bootSpin1 {
+        from { transform: rotateX(58deg) rotateY(-18deg) rotateZ(0deg); }
+        to { transform: rotateX(58deg) rotateY(-18deg) rotateZ(360deg); }
+      }
+      @keyframes bootSpin2 {
+        from { transform: rotateX(-52deg) rotateY(24deg) rotateZ(360deg); }
+        to { transform: rotateX(-52deg) rotateY(24deg) rotateZ(0deg); }
+      }
+      @keyframes bootSpin3 {
+        from { transform: rotateX(22deg) rotateY(56deg) rotateZ(0deg); }
+        to { transform: rotateX(22deg) rotateY(56deg) rotateZ(360deg); }
+      }
+      @keyframes bootCorePulse {
+        0%, 100% { transform: scale(0.96); box-shadow: 0 0 20px rgba(56, 189, 248, 0.3); }
+        50% { transform: scale(1.06); box-shadow: 0 0 38px rgba(56, 189, 248, 0.6); }
+      }
+    </style>
   </head>
   <body>
+    <div id="boot-loader" aria-hidden="true">
+      <div class="boot-3d-stage">
+        <div class="boot-ring boot-ring-1"></div>
+        <div class="boot-ring boot-ring-2"></div>
+        <div class="boot-ring boot-ring-3"></div>
+        <div class="boot-core">MA</div>
+      </div>
+      <div class="boot-label">Entering 3D Space</div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

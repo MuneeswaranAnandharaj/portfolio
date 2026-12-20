@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -17,20 +17,47 @@ const Scene3DBackground = lazy(() => import('./components/Scene3DBackground'))
 
 function App() {
   const [introComplete, setIntroComplete] = useState(false)
+  const [mount3DScene, setMount3DScene] = useState(false)
+
+  useEffect(() => {
+    const loader = document.getElementById('boot-loader')
+    let removeTimer
+
+    if (loader) {
+      requestAnimationFrame(() => {
+        loader.classList.add('boot-exit')
+      })
+      removeTimer = setTimeout(() => {
+        loader.remove()
+        document.getElementById('boot-loader-styles')?.remove()
+      }, 540)
+    }
+
+    const sceneTimer = setTimeout(() => {
+      setMount3DScene(true)
+    }, 220)
+
+    return () => {
+      if (removeTimer) clearTimeout(removeTimer)
+      clearTimeout(sceneTimer)
+    }
+  }, [])
 
   return (
     <div className="portfolio-app">
       <Cursor />
       <Zoom3DEntrance />
-      <Suspense fallback={null}>
-        <Scene3DBackground />
-      </Suspense>
+      {mount3DScene && (
+        <Suspense fallback={null}>
+          <Scene3DBackground />
+        </Suspense>
+      )}
       <Navbar />
       <motion.main
         id="main-content"
         initial={{ opacity: 0, scale: 0.82, rotateX: 8, z: -180 }}
         animate={{ opacity: 1, scale: 1, rotateX: 0, z: 0 }}
-        transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
         onAnimationComplete={() => setIntroComplete(true)}
         style={
           introComplete
